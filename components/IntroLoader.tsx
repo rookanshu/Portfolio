@@ -29,8 +29,7 @@ export default function IntroLoader() {
         <div className="intro-loader__lines">
           <span className="intro-loader__line">Software</span>
           <span className="intro-loader__line">Software developer</span>
-          <span className="intro-loader__line">Software developer <em>&amp;</em></span>
-          <span className="intro-loader__line">Software developer <em>&amp; engineer</em></span>
+          <span className="intro-loader__line">Software developer &amp; engineer</span>
         </div>
         <div className="intro-loader__footer">
           <span>Loading the field notes</span>
