@@ -1,0 +1,59 @@
+[
+  {
+    "title": "Bus Reservation Management System",
+    "date": "Jun ’26",
+    "technologies": [
+      "Java",
+      "AWT",
+      "Swing",
+      "Data Structures"
+    ],
+    "description": "Built a digital bus reservation system automating ticket booking, cancellation, passenger management, and seat allocation. Applied Java data structures to manage routes, passenger records, search, sorting, and automated seat allocation. Supported 500+ transactions per day.",
+    "highlights": [
+      "Scalability",
+      "Reliability",
+      "Enhanced UX"
+    ]
+  },
+  {
+    "title": "NFT Marketplace",
+    "date": "Oct ’24",
+    "technologies": [
+      "Blockchain",
+      "Web3",
+      "JavaScript"
+    ],
+    "description": "Engineered a decentralized NFT marketplace with wallet integration, enabling secure digital asset trading. Integrated NFT purchasing, collection management, and customizable profiles, reducing average user time for asset tasks by 25%.",
+    "highlights": [
+      "Real-time analytics",
+      "User-focused navigation"
+    ]
+  },
+  {
+    "title": "Intelligent CPU Scheduler Simulator",
+    "date": "Apr ’26",
+    "technologies": [
+      "Python",
+      "Matplotlib",
+      "Operating Systems"
+    ],
+    "description": "Programmed a CPU scheduling simulator supporting FCFS, SJF, Round Robin, and Priority Scheduling algorithms. Visualized process execution through Gantt charts and scheduling metrics using Matplotlib.",
+    "highlights": [
+      "Algorithm comparison",
+      "Performance metrics"
+    ]
+  },
+  {
+    "title": "AI-Based Chatbot",
+    "date": "Feb ’25",
+    "technologies": [
+      "Python",
+      "NLP"
+    ],
+    "description": "Built an NLP‑based chatbot capable of processing user inputs and generating real‑time responses. Applied natural language processing techniques to improve conversational understanding and interaction.",
+    "highlights": [
+      "Modular design",
+      "Easy integration"
+    ]
+  }
+]

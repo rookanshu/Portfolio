@@ -1,0 +1,25 @@
+[
+  {
+    "institution": "Lovely Professional University",
+    "location": "Phagwara, Punjab",
+    "degree": "Bachelor of Technology",
+    "field": "Computer Science and Engineering",
+    "period": "Aug ’24 – Present",
+    "cgpa": "7.51",
+    "scale": "10"
+  },
+  {
+    "institution": "Army Public School Roorkee",
+    "location": "Uttarakhand",
+    "degree": "Intermediate",
+    "period": "May ’23 – Feb ’24",
+    "percentage": "77.4"
+  },
+  {
+    "institution": "Army Public School Roorkee",
+    "location": "Uttarakhand",
+    "degree": "Matriculation",
+    "period": "Apr ’21 – Feb ’22",
+    "percentage": "85.6"
+  }
+]
