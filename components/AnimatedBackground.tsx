@@ -42,7 +42,16 @@ export default function AnimatedBackground() {
         const twinkle = .16 + (Math.sin(time * .0012 + particle.phase) + 1) * .08; context.fillStyle = `rgba(65,100,122,${twinkle * particle.depth})`; context.beginPath(); context.arc(particle.x, particle.y, particle.r, 0, TAU); context.fill();
         for (let next = index + 1; next < particles.length; next += 1) { const other = particles[next], distance = Math.hypot(particle.x - other.x, particle.y - other.y); if (distance < 118) { context.strokeStyle = `rgba(65,100,122,${(1 - distance / 118) * .055})`; context.beginPath(); context.moveTo(particle.x, particle.y); context.lineTo(other.x, other.y); context.stroke(); } }
       }
-      for (let index = ripples.length - 1; index >= 0; index -= 1) { const ripple = ripples[index], age = (time - ripple.born) / 1100; if (age > 1) { ripples.splice(index, 1); continue; } context.strokeStyle = `rgba(200,90,46,${(1 - age) * .22})`; context.lineWidth = 1 - age * .6; context.beginPath(); context.arc(ripple.x, ripple.y, age * 170, 0, TAU); context.stroke(); }
+      for (let index = ripples.length - 1; index >= 0; index -= 1) {
+        const ripple = ripples[index];
+        const age = Math.max(0, (time - ripple.born) / 1100);
+        if (age > 1) { ripples.splice(index, 1); continue; }
+        context.strokeStyle = `rgba(200,90,46,${(1 - age) * .22})`;
+        context.lineWidth = 1 - age * .6;
+        context.beginPath();
+        context.arc(ripple.x, ripple.y, age * 170, 0, TAU);
+        context.stroke();
+      }
       if (!media.matches && time > nextStreak) { nextStreak = time + 5200 + rng() * 4200; const y = height * (.2 + rng() * .6), gradient = context.createLinearGradient(0, y, width, y - 100); gradient.addColorStop(0, 'rgba(200,90,46,0)'); gradient.addColorStop(.48, 'rgba(200,90,46,.3)'); gradient.addColorStop(1, 'rgba(65,100,122,0)'); context.strokeStyle = gradient; context.lineWidth = 1.2; context.beginPath(); context.moveTo(0, y + 35); context.quadraticCurveTo(width * .5, y - 30, width, y - 70); context.stroke(); }
       frame = requestAnimationFrame(draw);
     };
