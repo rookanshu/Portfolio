@@ -1,6 +1,10 @@
 'use client';
+
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import ThemeCustomizer from './ThemeCustomizer';
+import { openCommandPalette } from './CommandPalette';
 
 const links = [
   { number: '01', label: 'Intro', id: 'intro', href: '/#intro' },
@@ -15,6 +19,14 @@ const links = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('intro');
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const sections = links
@@ -41,40 +53,88 @@ export default function Header() {
   const close = () => setOpen(false);
 
   return (
-    <header className="site-header">
-      <Link className="wordmark" href="/" onClick={close}>HB<span>/26</span></Link>
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <Link className="wordmark" href="/" onClick={close}>
+        HB<span>/26</span>
+      </Link>
+
       <nav className="desktop-nav" aria-label="Primary navigation">
-        {links.slice(1, -1).map(({ number, label, id, href }) => (
-          <Link className={active === id ? 'active' : ''} href={href} key={id} onClick={close}>
-            {number} {label}
-          </Link>
-        ))}
-      </nav>
-      <a className="header-cta" href="https://github.com/rookanshu/" target="_blank" rel="noreferrer">
-        GitHub <span>↗</span>
-      </a>
-      <button
-        className="menu-toggle"
-        type="button"
-        aria-expanded={open}
-        aria-controls="mobile-menu"
-        aria-label={open ? 'Close navigation' : 'Open navigation'}
-        onClick={() => setOpen(!open)}
-      >
-        <span />
-        <span />
-      </button>
-      {open && (
-        <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation">
-          {links.map(({ number, label, id, href }) => (
-            <Link href={href} key={id} onClick={close}>
-              <small>{number}</small>
-              {label}
-              <span>↘</span>
+        {links.slice(1, -1).map(({ number, label, id, href }) => {
+          const isActive = active === id;
+          return (
+            <Link
+              className={isActive ? 'active' : ''}
+              href={href}
+              key={id}
+              onClick={close}
+            >
+              {number} {label}
+              {isActive && (
+                <motion.span
+                  layoutId="nav-underline"
+                  className="nav-underline"
+                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  aria-hidden="true"
+                />
+              )}
             </Link>
-          ))}
-        </nav>
-      )}
+          );
+        })}
+      </nav>
+
+      <div className="header-actions">
+        <button
+          type="button"
+          className="palette-trigger"
+          onClick={openCommandPalette}
+          aria-label="Open command palette"
+        >
+          <span>Index</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <ThemeCustomizer />
+        <a
+          className="header-cta"
+          href="https://github.com/rookanshu/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub <span>↗</span>
+        </a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close navigation' : 'Open navigation'}
+          onClick={() => setOpen(!open)}
+        >
+          <span />
+          <span />
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobile-menu"
+            className="mobile-menu"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {links.map(({ number, label, id, href }) => (
+              <Link href={href} key={id} onClick={close}>
+                <small>{number}</small>
+                {label}
+                <span>↘</span>
+              </Link>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
