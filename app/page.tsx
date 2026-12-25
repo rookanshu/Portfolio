@@ -2,7 +2,18 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import HeroField from '../components/HeroField';
 import ProjectSection from '../components/ProjectSection';
-import { education } from './data/portfolio';
+import ChapterRail from '../components/ChapterRail';
+import SystemDiagram from '../components/SystemDiagram';
+import ProcessGrid from '../components/ProcessGrid';
+import {
+  CountUp,
+  FadeInUp,
+  StaggerGrid,
+  StaggerItem,
+} from '../components/MotionPrimitives';
+import { projects, technologies } from './data/portfolio';
+import educationHistory from './data/education.json';
+import skillsData from './data/skills.json';
 
 const chapters = [
   { number: '01', label: 'Position', href: '#intro' },
@@ -20,99 +31,115 @@ const notes = [
   'Keep the interface quiet so the engineering can be read clearly.',
 ];
 
+const totalRepos = projects.length;
+const originalCount = projects.filter((p) => p.provenance === 'Original project').length;
+const languageCount = technologies.find((t) => t.group === 'Languages')?.items.length ?? 0;
+const stackCount = technologies.reduce((sum, g) => sum + g.items.length, 0);
+
 export default function Home() {
   return (
     <>
       <Header />
       <div className="chapter-shell">
-        <aside className="chapter-rail" aria-label="Chapters overview">
-          <div className="rail-mark">
-            <span className="rail-tag">31.2560N</span>
-            <span className="rail-code">HB / 26</span>
-          </div>
-
-          <nav className="chapter-nav" aria-label="Chapter navigation">
-            {chapters.map(({ number, label, href }) => (
-              <a href={href} key={label} className="chapter-link">
-                <span>{label}</span>
-                <small>
-                  {number} · {label}
-                </small>
-              </a>
-            ))}
-          </nav>
-
-          <div className="rail-status">
-            <span>01 / 07</span>
-            <span>00%</span>
-          </div>
-        </aside>
+        <ChapterRail chapters={chapters} />
 
         <main className="chapter-stream">
           <section id="intro" className="chapter chapter-intro">
-            <p className="chapter-kicker">Ground truth / India / Open to internship and software engineering roles</p>
-            <h1>
-              Himanshu
-              <span>Bhandari</span>
-            </h1>
-            <p className="chapter-role">Software developer</p>
-            <p className="chapter-deck">
-              I build systems the way they will need to be maintained. I design the layers between a model and a person,
-              document the architecture before the code, and turn difficult decisions into readable interfaces.
-            </p>
+            <div className="hero-grid">
+              <div className="hero-copy-col">
+                <FadeInUp delay={0.05}>
+                  <p className="chapter-kicker">
+                    Ground truth / India / Open to internship and software engineering roles
+                  </p>
+                </FadeInUp>
+                <FadeInUp delay={0.12}>
+                  <h1>
+                    Himanshu
+                    <span>Bhandari</span>
+                  </h1>
+                </FadeInUp>
+                <FadeInUp delay={0.2}>
+                  <p className="chapter-role">Software developer</p>
+                  <p className="chapter-deck">
+                    I build systems the way they will need to be maintained. I design the layers between a model and a person,
+                    document the architecture before the code, and turn difficult decisions into readable interfaces.
+                  </p>
+                </FadeInUp>
 
-            <div className="chapter-actions">
-              <a href="#work" className="chapter-button chapter-button--primary">
-                View the systems <span>↓</span>
-              </a>
-              <a href="https://github.com/rookanshu/" target="_blank" rel="noreferrer" className="chapter-button">GitHub ↗</a>
-              <a href="/contact" className="chapter-button">Contact</a>
+                <FadeInUp delay={0.28}>
+                  <div className="chapter-actions">
+                    <a href="#work" className="chapter-button chapter-button--primary">
+                      View the systems <span>↓</span>
+                    </a>
+                    <a
+                      href="https://github.com/rookanshu/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="chapter-button"
+                    >
+                      GitHub ↗
+                    </a>
+                    <a href="/contact" className="chapter-button">
+                      Contact
+                    </a>
+                  </div>
+                </FadeInUp>
+              </div>
+
+              <div className="hero-field-col">
+                <HeroField />
+              </div>
             </div>
 
-            <div className="chapter-stat-grid">
-              <div>
-                <span>Systems</span>
-                <strong>6</strong>
+            <FadeInUp delay={0.35}>
+              <div className="chapter-stat-grid">
+                <div>
+                  <span>Repositories</span>
+                  <strong>
+                    <CountUp target={totalRepos} />
+                  </strong>
+                </div>
+                <div>
+                  <span>Original builds</span>
+                  <strong>
+                    <CountUp target={originalCount} />
+                  </strong>
+                </div>
+                <div>
+                  <span>Languages</span>
+                  <strong>
+                    <CountUp target={languageCount} />
+                  </strong>
+                </div>
+                <div>
+                  <span>Stack tools</span>
+                  <strong>
+                    <CountUp target={stackCount} />
+                  </strong>
+                </div>
               </div>
-              <div>
-                <span>Readings</span>
-                <strong>28</strong>
-              </div>
-              <div>
-                <span>Ground samples</span>
-                <strong>47</strong>
-              </div>
-              <div>
-                <span>Languages</span>
-                <strong>5</strong>
-              </div>
-            </div>
-
-            <HeroField />
+            </FadeInUp>
           </section>
 
           <ProjectSection />
 
           <section id="systems" className="chapter chapter-panel">
-            <div className="panel-heading">
-              <span className="chapter-number">03</span>
-              <div>
-                <p className="eyebrow">03 / SYSTEMS</p>
-                <h2>Interfaces, made legible.</h2>
+            <FadeInUp>
+              <div className="panel-heading">
+                <span className="chapter-number">03</span>
+                <div>
+                  <p className="eyebrow">03 / SYSTEMS</p>
+                  <h2>Interfaces, made legible.</h2>
+                </div>
               </div>
-            </div>
+            </FadeInUp>
 
             <div className="system-layout">
-              <div className="system-diagram">
-                <div className="diagram-line" />
-                <div className="diagram-node active">USER</div>
-                <div className="diagram-node">FRONTEND</div>
-                <div className="diagram-node">LOGIC</div>
-                <div className="diagram-node">DATA</div>
-                <span className="diagram-caption">A useful system exposes its seams.</span>
-              </div>
+              <FadeInUp delay={0.1}>
+                <SystemDiagram />
+              </FadeInUp>
 
-              <div className="system-copy">
+              <FadeInUp delay={0.18} className="system-copy">
                 <p>
                   Whether the project is a desktop application, a Python simulation, or a web interface, the useful question is the same:
                   what is happening between input and result?
@@ -129,85 +156,108 @@ export default function Home() {
                   <strong>Clarity over decoration.</strong>
                   <p>Small diagrams and precise labels make behavior easier to inspect.</p>
                 </div>
-              </div>
+              </FadeInUp>
             </div>
           </section>
 
           <section id="process" className="chapter chapter-panel">
-            <div className="panel-heading">
-              <span className="chapter-number">04</span>
-              <div>
-                <p className="eyebrow">04 / ENGINEERING PROCESS</p>
-                <h2>Write it down while it is true.</h2>
+            <FadeInUp>
+              <div className="panel-heading">
+                <span className="chapter-number">04</span>
+                <div>
+                  <p className="eyebrow">04 / ENGINEERING PROCESS</p>
+                  <h2>Write it down while it is true.</h2>
+                </div>
               </div>
-            </div>
+            </FadeInUp>
 
-            <div className="process-grid">
-              <div>
-                <span>01</span>
-                <h3>Frame</h3>
-                <p>Name the problem before choosing the shape of the solution.</p>
-              </div>
-              <div>
-                <span>02</span>
-                <h3>Build</h3>
-                <p>Keep the core path small enough to understand and change.</p>
-              </div>
-              <div>
-                <span>03</span>
-                <h3>Inspect</h3>
-                <p>Use the output—traces, states, records—to test the model.</p>
-              </div>
-              <div>
-                <span>04</span>
-                <h3>Record</h3>
-                <p>Leave the reasoning where the next person can find it.</p>
-              </div>
-            </div>
+            <FadeInUp delay={0.1}>
+              <ProcessGrid />
+            </FadeInUp>
           </section>
 
           <section id="notes" className="chapter chapter-panel">
-            <div className="panel-heading">
-              <span className="chapter-number">05</span>
-              <div>
-                <p className="eyebrow">05 / FIELD NOTES</p>
-                <h2>Small observations from the work.</h2>
+            <FadeInUp>
+              <div className="panel-heading">
+                <span className="chapter-number">05</span>
+                <div>
+                  <p className="eyebrow">05 / FIELD NOTES</p>
+                  <h2>Small observations from the work.</h2>
+                </div>
               </div>
-            </div>
+            </FadeInUp>
 
-            <div className="notes-list">
+            <StaggerGrid className="notes-list">
               {notes.map((note, i) => (
-                <div className="note" key={note}>
+                <StaggerItem className="note" key={note}>
                   <span>0{i + 1}</span>
                   <p>{note}</p>
                   <b>↗</b>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
           </section>
 
           <section id="about" className="chapter chapter-panel">
-            <div className="panel-heading">
-              <span className="chapter-number">06</span>
-              <div>
-                <p className="eyebrow">06 / ABOUT</p>
-                <h2>A student of how systems behave.</h2>
+            <FadeInUp>
+              <div className="panel-heading">
+                <span className="chapter-number">06</span>
+                <div>
+                  <p className="eyebrow">06 / ABOUT</p>
+                  <h2>A student of how systems behave.</h2>
+                </div>
               </div>
-            </div>
+            </FadeInUp>
 
             <div className="about-grid">
-              <p className="about-lede">
-                I am Himanshu, a B.Tech Computer Science and Engineering student at Lovely Professional University.
-                I work with Java, Python, JavaScript, and web technologies to turn an idea into a testable system.
-              </p>
+              <FadeInUp delay={0.1}>
+                <p className="about-lede">
+                  I am Himanshu, a B.Tech Computer Science and Engineering student at Lovely Professional University.
+                  I work with Java, Python, JavaScript, and web technologies to turn an idea into a testable system.
+                </p>
 
-              <div className="education-record">
-                <span>Education</span>
-                <strong>{education.degree}</strong>
-                <p>{education.institution}</p>
-                <p>{education.period} · {education.location}</p>
-                <small>{education.expected}</small>
-              </div>
+                <div className="about-tech-groups">
+                  {technologies.map((group) => (
+                    <div key={group.group} className="about-tech-group">
+                      <span>{group.group}</span>
+                      <div className="tags">
+                        {group.items.map((item) => (
+                          <span key={item}>{item}</span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                  <div className="about-tech-group">
+                    <span>Working strengths</span>
+                    <div className="tags">
+                      {skillsData.softSkills.map((skill) => (
+                        <span key={skill}>{skill}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </FadeInUp>
+
+              <FadeInUp delay={0.18}>
+                <div className="education-timeline">
+                  <span className="edu-timeline-label">Academic Record</span>
+                  {educationHistory.map((item, idx) => (
+                    <div className="education-record" key={`${item.institution}-${item.period}`}>
+                      <span className="edu-step">0{idx + 1} · {item.period}</span>
+                      <strong>
+                        {item.degree}
+                        {item.field ? `, ${item.field}` : ''}
+                      </strong>
+                      <p>{item.institution}</p>
+                      <small>
+                        {item.location}
+                        {item.cgpa ? ` · CGPA ${item.cgpa}/${item.scale}` : ''}
+                        {item.percentage ? ` · ${item.percentage}%` : ''}
+                      </small>
+                    </div>
+                  ))}
+                </div>
+              </FadeInUp>
             </div>
           </section>
 
@@ -217,22 +267,29 @@ export default function Home() {
               <span />
               <span />
             </div>
-            <p className="eyebrow">07 / CONTACT</p>
-            <h2>
-              Let’s build
-              <em>something useful.</em>
-            </h2>
-            <p>
-              Open to internships, software development opportunities, and technical projects where the reasoning matters.
-            </p>
-            <div className="contact-row">
-              <a className="contact-link" href="https://github.com/rookanshu/" target="_blank" rel="noreferrer">
-                Find the work on GitHub <span>↗</span>
-              </a>
-              <a className="contact-page-link" href="/contact">
-                Open the full contact page <span>↗</span>
-              </a>
-            </div>
+            <FadeInUp>
+              <p className="eyebrow">07 / CONTACT</p>
+              <h2>
+                Let’s build
+                <em>something useful.</em>
+              </h2>
+              <p>
+                Open to internships, software development opportunities, and technical projects where the reasoning matters.
+              </p>
+              <div className="contact-row">
+                <a
+                  className="contact-link"
+                  href="https://github.com/rookanshu/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Find the work on GitHub <span>↗</span>
+                </a>
+                <a className="contact-page-link" href="/contact">
+                  Open the full contact page <span>↗</span>
+                </a>
+              </div>
+            </FadeInUp>
           </section>
         </main>
       </div>

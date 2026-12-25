@@ -1,2 +1,26 @@
 import Link from 'next/link';
-export default function ProjectsPage() { return <main className="section-pad"><p className="eyebrow">02 / SELECTED WORK</p><h1>Selected work.</h1><p>All project case studies live in the <Link className="text-link" href="/#work">main notebook</Link>.</p></main>; }
+import Header from '../../components/Header';
+import Footer from '../../components/Footer';
+import ProjectSection from '../../components/ProjectSection';
+
+export const metadata = {
+  title: 'Projects — Himanshu Bhandari',
+  description: 'Complete repository archive and case notes by Himanshu Bhandari.',
+};
+
+export default function ProjectsPage() {
+  return (
+    <>
+      <Header />
+      <main className="subpage-main">
+        <div className="section-pad subpage-compact-top">
+          <Link className="back-link subpage-back" href="/#intro">
+            ← Back to the notebook
+          </Link>
+        </div>
+        <ProjectSection />
+      </main>
+      <Footer />
+    </>
+  );
+}
